@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_carbon"]
+albedo_color = Color(0.10, 0.11, 0.13, 1)
+roughness = 0.26
+metallic = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Mat_accent"]
+albedo_color = Color(0.88, 0.24, 0.22, 1)
+roughness = 0.28
+metallic = 0.45
+
+[sub_resource type="BoxMesh" id="Mesh_blade"]
+material = SubResource("Mat_carbon")
+size = Vector3(1.86, 0.05, 0.30)
+
+[sub_resource type="BoxMesh" id="Mesh_strut"]
+material = SubResource("Mat_carbon")
+size = Vector3(0.06, 0.30, 0.18)
+
+[sub_resource type="BoxMesh" id="Mesh_plate"]
+material = SubResource("Mat_accent")
+size = Vector3(0.04, 0.24, 0.36)
+
+[node name="WingTwinBladeGT" type="Node3D"]
+
+[node name="StrutL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0.15, 0.0)
+mesh = SubResource("Mesh_strut")
+
+[node name="StrutR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0.15, 0.0)
+mesh = SubResource("Mesh_strut")
+
+[node name="BladeLower" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.990268, -0.139173, 0, 0.139173, 0.990268, 0, 0.24, -0.02)
+mesh = SubResource("Mesh_blade")
+
+[node name="BladeUpper" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.984808, -0.173648, 0, 0.173648, 0.984808, 0, 0.34, -0.08)
+mesh = SubResource("Mesh_blade")
+
+[node name="EndplateL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.93, 0.29, -0.05)
+mesh = SubResource("Mesh_plate")
+
+[node name="EndplateR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.93, 0.29, -0.05)
+mesh = SubResource("Mesh_plate")

@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://PlayerCar.tscn" id="1_car"]
+[ext_resource type="Script" path="res://scripts/NYCCityPopulator.gd" id="2_pop"]
+[ext_resource type="Script" path="res://scripts/GameHUD.gd" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/AudioManager.gd" id="4_audio"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dusk"]
+sky_top_color = Color(0.07, 0.11, 0.26, 1)
+sky_horizon_color = Color(0.76, 0.42, 0.44, 1)
+ground_bottom_color = Color(0.06, 0.07, 0.11, 1)
+ground_horizon_color = Color(0.38, 0.24, 0.30, 1)
+sun_angle_max = 18.0
+sun_curve = 0.14
+
+[sub_resource type="Sky" id="Sky_dusk"]
+sky_material = SubResource("ProceduralSkyMaterial_dusk")
+
+[sub_resource type="Environment" id="Environment_dusk"]
+background_mode = 2
+sky = SubResource("Sky_dusk")
+ambient_light_source = 3
+ambient_light_color = Color(0.34, 0.40, 0.62, 1)
+ambient_light_energy = 0.78
+tonemap_mode = 3
+tonemap_exposure = 1.05
+adjustment_enabled = true
+adjustment_contrast = 1.12
+adjustment_saturation = 1.10
+fog_enabled = true
+fog_light_color = Color(0.46, 0.32, 0.42, 1)
+fog_density = 0.0028
+fog_aerial_perspective = 0.55
+fog_sky_affect = 0.32
+
+[node name="NYCDuskGrid" type="Node3D"]
+script = ExtResource("2_pop")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_dusk")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.819152, -0.220, 0.529, 0, 0.923, 0.384, -0.573576, 0.314, -0.756, 0, 120, 0)
+light_color = Color(1, 0.64, 0.48, 1)
+light_energy = 1.05
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.5
+directional_shadow_mode = 0
+directional_shadow_max_distance = 70.0
+
+[node name="GameHUD" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")
+
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("4_audio")
+
+[node name="PlayerCar" parent="." instance=ExtResource("1_car")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

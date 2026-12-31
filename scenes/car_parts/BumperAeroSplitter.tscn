@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_carbon"]
+albedo_color = Color(0.10, 0.11, 0.13, 1)
+roughness = 0.28
+metallic = 0.45
+
+[sub_resource type="BoxMesh" id="Mesh_lip"]
+material = SubResource("Mat_carbon")
+size = Vector3(1.96, 0.06, 0.34)
+
+[sub_resource type="BoxMesh" id="Mesh_canard"]
+material = SubResource("Mat_carbon")
+size = Vector3(0.08, 0.14, 0.28)
+
+[node name="BumperAeroSplitter" type="Node3D"]
+
+[node name="Splitter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0.12)
+mesh = SubResource("Mesh_lip")
+
+[node name="CanardL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.96, 0.02, 0.08)
+mesh = SubResource("Mesh_canard")
+
+[node name="CanardR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 0.02, 0.08)
+mesh = SubResource("Mesh_canard")

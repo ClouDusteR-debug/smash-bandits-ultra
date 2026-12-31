@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_chrome"]
+albedo_color = Color(0.84, 0.86, 0.90, 1)
+roughness = 0.16
+metallic = 0.94
+
+[sub_resource type="CylinderMesh" id="Mesh_pipe"]
+material = SubResource("Mat_chrome")
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.28
+radial_segments = 12
+
+[node name="ExhaustDualChrome" type="Node3D"]
+
+[node name="PipeL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.18, 0.0, -0.10)
+mesh = SubResource("Mesh_pipe")
+
+[node name="PipeR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.18, 0.0, -0.10)
+mesh = SubResource("Mesh_pipe")

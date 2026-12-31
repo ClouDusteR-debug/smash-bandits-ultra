@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/city/road_asphalt.png" id="1_tex"]
+
+[resource]
+resource_name = "nyc_asphalt"
+albedo_color = Color(0.76, 0.78, 0.82, 1)
+metallic = 0.04
+roughness = 0.82
+albedo_texture = ExtResource("1_tex")
+uv1_scale = Vector3(0.16, 0.16, 0.16)
+uv1_triplanar = true
+uv1_world_triplanar = true

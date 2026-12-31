@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/city/building_downtown_atlas.png" id="1_tex"]
+
+[resource]
+resource_name = "nyc_glass_b"
+albedo_color = Color(0.56, 0.64, 0.68, 1)
+metallic = 0.55
+roughness = 0.16
+albedo_texture = ExtResource("1_tex")
+uv1_scale = Vector3(0.08, 0.08, 0.08)
+uv1_triplanar = true
+uv1_world_triplanar = true

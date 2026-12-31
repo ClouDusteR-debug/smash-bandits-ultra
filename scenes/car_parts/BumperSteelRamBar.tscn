@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_steel"]
+albedo_color = Color(0.16, 0.17, 0.19, 1)
+roughness = 0.42
+metallic = 0.85
+
+[sub_resource type="BoxMesh" id="Mesh_bar_h"]
+material = SubResource("Mat_steel")
+size = Vector3(1.76, 0.09, 0.10)
+
+[sub_resource type="BoxMesh" id="Mesh_post"]
+material = SubResource("Mat_steel")
+size = Vector3(0.10, 0.46, 0.12)
+
+[node name="BumperSteelRamBar" type="Node3D"]
+
+[node name="PostL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.984808, -0.173648, 0, 0.173648, 0.984808, 0.50, 0.18, 0.12)
+mesh = SubResource("Mesh_post")
+
+[node name="PostR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.984808, -0.173648, 0, 0.173648, 0.984808, -0.50, 0.18, 0.12)
+mesh = SubResource("Mesh_post")
+
+[node name="CrossTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0.14)
+mesh = SubResource("Mesh_bar_h")
+
+[node name="CrossBot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.18)
+mesh = SubResource("Mesh_bar_h")

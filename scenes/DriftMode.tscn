@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://driftscene123"]
+
+[ext_resource type="PackedScene" path="res://PlayerCar.tscn" id="1_car"]
+[ext_resource type="Script" path="res://scripts/CityWorldBuilder.gd" id="2_city"]
+[ext_resource type="Script" path="res://scripts/GameHUD.gd" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/AudioManager.gd" id="7_audio"]
+[ext_resource type="Script" path="res://scripts/DriftModeManager.gd" id="8_drift"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.12, 0.35, 0.72, 1)
+sky_horizon_color = Color(0.92, 0.65, 0.45, 1)
+ground_bottom_color = Color(0.20, 0.22, 0.24, 1)
+ground_horizon_color = Color(0.78, 0.68, 0.58, 1)
+sun_angle_max = 30.0
+sun_curve = 0.18
+
+[sub_resource type="Sky" id="Sky_env"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_env"]
+background_mode = 2
+sky = SubResource("Sky_env")
+ambient_light_source = 3
+ambient_light_color = Color(0.72, 0.80, 0.94, 1)
+ambient_light_energy = 0.85
+tonemap_mode = 3
+tonemap_exposure = 1.1
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.05
+adjustment_enabled = true
+adjustment_contrast = 1.15
+adjustment_saturation = 1.12
+fog_enabled = true
+fog_light_color = Color(0.88, 0.78, 0.72, 1)
+fog_density = 0.002
+fog_aerial_perspective = 0.6
+fog_sky_affect = 0.3
+
+[node name="world" type="Node3D" unique_id=939645119]
+script = ExtResource("2_city")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=584143925]
+environment = SubResource("Environment_env")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1683532270]
+transform = Transform3D(-0.766044, -0.34202, 0.538, 0, 0.848048, 0.529919, -0.642788, 0.38825, -0.657, 0, 120, 0)
+light_color = Color(1, 0.93, 0.78, 1)
+light_energy = 1.6
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.5
+directional_shadow_mode = 0
+directional_shadow_max_distance = 65.0
+
+[node name="Roads" type="Node3D" parent="."]
+
+[node name="CityBlocks" type="Node3D" parent="."]
+
+[node name="Water" type="Node3D" parent="."]
+
+[node name="Props_MultiMesh" type="Node3D" parent="."]
+
+[node name="Bounds" type="Node3D" parent="."]
+
+[node name="PoliceCars" type="Node3D" parent="."]
+
+[node name="GameHUD" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")
+
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("7_audio")
+
+[node name="PlayerCar" parent="." unique_id=497402667 instance=ExtResource("1_car")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="DriftModeManager" type="Node" parent="."]
+script = ExtResource("8_drift")

@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_ti"]
+albedo_color = Color(0.72, 0.76, 0.84, 1)
+roughness = 0.18
+metallic = 0.92
+
+[sub_resource type="CylinderMesh" id="Mesh_pipe"]
+material = SubResource("Mat_ti")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.30
+radial_segments = 12
+
+[node name="ExhaustQuadRace" type="Node3D"]
+
+[node name="PipeLL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.52, 0.0, -0.10)
+mesh = SubResource("Mesh_pipe")
+
+[node name="PipeLR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.36, 0.0, -0.10)
+mesh = SubResource("Mesh_pipe")
+
+[node name="PipeRL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.36, 0.0, -0.10)
+mesh = SubResource("Mesh_pipe")
+
+[node name="PipeRR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.52, 0.0, -0.10)
+mesh = SubResource("Mesh_pipe")

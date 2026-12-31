@@ -1,0 +1,11 @@
+Model Information:
+* title:	1989 Audi 90 quattro IMSA GTO
+* source:	https://sketchfab.com/3d-models/1989-audi-90-quattro-imsa-gto-e8d6b6f9c47a4ee6a0e9a9c5b547d563
+* author:	Dave Love SketchFab (https://sketchfab.com/Tyler_Dave)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "1989 Audi 90 quattro IMSA GTO" (https://sketchfab.com/3d-models/1989-audi-90-quattro-imsa-gto-e8d6b6f9c47a4ee6a0e9a9c5b547d563) by Dave Love SketchFab (https://sketchfab.com/Tyler_Dave) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/city/building_downtown_atlas.png" id="1_tex"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_dt"]
+albedo_texture = ExtResource("1_tex")
+metallic = 0.28
+roughness = 0.35
+uv1_scale = Vector3(0.08, 0.08, 0.08)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Mat_roof"]
+albedo_color = Color(0.56, 0.57, 0.59, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_base"]
+material = SubResource("Mat_dt")
+size = Vector3(22, 26, 16)
+
+[sub_resource type="BoxMesh" id="Mesh_parapet"]
+material = SubResource("Mat_roof")
+size = Vector3(22.6, 0.9, 16.6)
+
+[sub_resource type="BoxShape3D" id="Col_base"]
+size = Vector3(22, 26, 16)
+
+[node name="DowntownTowerB" type="StaticBody3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 0)
+mesh = SubResource("Mesh_base")
+
+[node name="Parapet" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 26.45, 0)
+mesh = SubResource("Mesh_parapet")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 0)
+shape = SubResource("Col_base")

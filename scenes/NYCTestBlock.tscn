@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://PlayerCar.tscn" id="1_car"]
+[ext_resource type="Script" path="res://scripts/NYCTestBlockBuilder.gd" id="2_nyc"]
+[ext_resource type="Script" path="res://scripts/GameHUD.gd" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/AudioManager.gd" id="4_audio"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nyc"]
+sky_top_color = Color(0.18, 0.38, 0.72, 1)
+sky_horizon_color = Color(0.92, 0.72, 0.54, 1)
+ground_bottom_color = Color(0.18, 0.19, 0.22, 1)
+ground_horizon_color = Color(0.78, 0.64, 0.52, 1)
+sun_angle_max = 20.0
+
+[sub_resource type="Sky" id="Sky_nyc"]
+sky_material = SubResource("ProceduralSkyMaterial_nyc")
+
+[sub_resource type="Environment" id="Environment_nyc"]
+background_mode = 2
+sky = SubResource("Sky_nyc")
+ambient_light_source = 3
+ambient_light_color = Color(0.68, 0.76, 0.88, 1)
+ambient_light_energy = 0.65
+tonemap_mode = 3
+tonemap_exposure = 1.04
+adjustment_enabled = true
+adjustment_contrast = 1.10
+adjustment_saturation = 1.08
+fog_enabled = true
+fog_light_color = Color(0.86, 0.74, 0.64, 1)
+fog_density = 0.0022
+fog_aerial_perspective = 0.55
+fog_sky_affect = 0.28
+
+[node name="NYCTestBlock" type="Node3D"]
+script = ExtResource("2_nyc")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_nyc")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.819152, -0.286788, 0.496732, 0, 0.866025, 0.5, -0.573576, 0.409576, -0.709406, 0, 120, 0)
+light_color = Color(1, 0.86, 0.68, 1)
+light_energy = 1.45
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.5
+directional_shadow_mode = 0
+directional_shadow_max_distance = 75.0
+
+[node name="GameHUD" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")
+
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("4_audio")
+
+[node name="PlayerCar" parent="." instance=ExtResource("1_car")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

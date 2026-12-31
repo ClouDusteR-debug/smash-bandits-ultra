@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/city/facade_industrial.png" id="1_tex"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_ind"]
+albedo_texture = ExtResource("1_tex")
+albedo_color = Color(0.86, 0.88, 0.90, 1)
+roughness = 0.82
+metallic = 0.18
+uv1_scale = Vector3(2, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_roof"]
+albedo_color = Color(0.45, 0.45, 0.44, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_base"]
+material = SubResource("Mat_ind")
+size = Vector3(18, 7.5, 14)
+
+[sub_resource type="BoxMesh" id="Mesh_roof"]
+material = SubResource("Mat_roof")
+size = Vector3(18.5, 0.5, 14.5)
+
+[sub_resource type="BoxShape3D" id="Col_base"]
+size = Vector3(18, 7.5, 14)
+
+[node name="IndustrialDepotB" type="StaticBody3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, 0)
+mesh = SubResource("Mesh_base")
+
+[node name="Roof" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.75, 0)
+mesh = SubResource("Mesh_roof")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, 0)
+shape = SubResource("Col_base")
